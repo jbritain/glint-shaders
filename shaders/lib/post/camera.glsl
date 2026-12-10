@@ -20,7 +20,7 @@
 #define CALIBRATION_CONSTANT 12.5
 #define LENS_VIGNETTE 0.65
 
-const float SHUTTER_SPEED = 1.0 / SHUTTER_TIME;
+float SHUTTER_SPEED = 1.0 / SHUTTER_TIME;
 
 float getMeteringWeight(vec2 texcoord) {
   return clamp01(1.0 - length(texcoord - 0.5) / 0.5) * (12 / PI);

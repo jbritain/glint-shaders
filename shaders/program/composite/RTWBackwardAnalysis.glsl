@@ -43,5 +43,9 @@ void main() {
 
   //uint((clamp01(-viewPos.z / far)) * 1000);
 
+  if(depth == 1.0){
+    weight = 0;
+  }
+
   imageAtomicAdd(shadowImportanceMap, texelCoord, weight);
 }

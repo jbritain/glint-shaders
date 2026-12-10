@@ -138,11 +138,14 @@ void main() {
   if (!inWater) {
     ior = 1.0 / ior;
   }
-  #ifdef REFRACTION_NORMAL_HACK
+  #if REFRACTION_NORMAL_HACK > 0
   vec3 refractionNormal =
     ior < 1.0
       ? viewGeometryNormal - viewSurfaceNormal
       : viewSurfaceNormal;
+  #if REFRACTION_NORMAL_HACK == 1
+  refractionNormal = mix(viewSurfaceNormal, refractionNormal, smoothstep(0.2, 0.8, clamp01(dot(viewSurfaceNormal, vec3(0.0, 1.0, 0.0)))));
+  #endif
   #else
   vec3 refractionNormal = viewSurfaceNormal;
   #endif
@@ -180,6 +183,8 @@ void main() {
       refractedPos = vec3(-1);
     }
 
+  refractedRayLength = distance(refractedViewPos, translucentViewPos);
+
   #else
 
   opaqueViewPos = translucentViewPos + refractedDir * refractedRayLength;
@@ -189,7 +194,18 @@ void main() {
   float refractedDepth = texture(depthtex1, refractedPos.xy).r;
   if (clamp01(refractedPos) == refractedPos && refractedDepth != 1.0) {
     if (refractedDepth > translucentDepth) {
-      color.rgb = texture(colortex0, refractedPos.xy).rgb;
+
+
+      //   // dispersion
+      // float dispersionStrength = clamp(refractedRayLength / 5000.0, 0.0, 0.1);
+      // vec2 refractionDirScreen = normalize(texcoord - refractedPos.xy);
+
+      // color.r = texture(colortex0, refractedPos.xy - refractionDirScreen * dispersionStrength).r; // red light refracts a bit less
+      // color.g = texture(colortex0, refractedPos.xy).g;
+      // color.b = texture(colortex0, refractedPos.xy + refractionDirScreen * dispersionStrength).b; // blue light refracts a bit more
+
+      color = texture(colortex0, refractedPos.xy);
+  
     }
   } else if (inWater || !isWater) {
     vec3 skyDir = mat3(gbufferModelViewInverse) * refractedDir;
@@ -202,6 +218,8 @@ void main() {
     // sky = fma(sky, vec3(fog.a), fog.rgb);
     color.rgb = sky * gbuffer.lightmap.y;
   }
+
+
 
   vec3 opaqueFeetPlayerPos = transformView(
     opaqueViewPos,

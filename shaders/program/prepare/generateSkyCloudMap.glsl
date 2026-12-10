@@ -35,11 +35,19 @@ void main() {
 
   vec3 dir = decodeUnitVector(texcoord);
 
+  #ifdef PLANAR_CLOUDS
   vec4 clouds = getPlanarClouds(dir);
+  #else
+  vec4 clouds = vec4(vec3(0.0), 1.0);
+  #endif
+
+  #ifdef VOLUMETRIC_CLOUDS
   vec4 volClouds = getVolumetricClouds(dir, true);
+
 
   clouds.rgb = fma(clouds.rgb, vec3(volClouds.a), volClouds.rgb);
   clouds.a *= volClouds.a;
+  #endif
 
   vec4 previousClouds = imageLoad(skyCloudMap, texelCoord);
   clouds = mix(clouds, previousClouds, 0.9);

@@ -57,6 +57,7 @@ float sampleReflectiveCaustics(vec3 playerPos, vec3 playerNormal) {
     if (rayPos.z > sampleDepth && sampleDepth > startScreenPos.z) {
       if (i == REFLECTIVE_CAUSTICS_STEPS - 1) {
         float sampleIsWater = texture(shadowcolor2, samplePos).g;
+        show(1.0);
         vec3 sampleNormal = texture(shadowcolor1, samplePos.xy).rgb * 2.0 - 1.0;
         sampleNormal.z = sqrt(1.0 - dot(sampleNormal.xy, sampleNormal.xy));
 
@@ -65,7 +66,6 @@ float sampleReflectiveCaustics(vec3 playerPos, vec3 playerNormal) {
         diffuse *
         sampleIsWater *
         f;
-        // return caustics.y * (1.0 - caustics.x);
       }
       step *= 0.5;
       rayPos -= step;

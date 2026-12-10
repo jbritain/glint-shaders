@@ -41,7 +41,7 @@ void main() {
   color = texture(colortex0, texcoord).rgb;
 
   vec3 bloom = texture(colortex16, texcoord * 0.5).rgb;
-  color = mix(color, bloom, BLOOM_STRENGTH);
+  color = mix(color, bloom, BLOOM_STRENGTH * mix(1.0, UNDERWATER_BLOOM_MULTIPLIER, float(isEyeInWater == 1)));
 
   #ifdef LENS_FLARES
   vec3 lensFlares = texture(colortex6, texcoord).rgb;

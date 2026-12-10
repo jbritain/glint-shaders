@@ -148,6 +148,10 @@ def frange(start, stop, inc):
     )
 
 
+def irange(start, stop, inc):
+    return str(list(range(start, stop, inc))).replace(",", "")
+
+
 def recurse_settings(pack, screen_name, settings, sliders, default_profile, depth=0):
     screen = f"screen{'.' if screen_name else ''}{screen_name if screen_name else ''} ="
     if depth == 0:
@@ -156,6 +160,22 @@ def recurse_settings(pack, screen_name, settings, sliders, default_profile, dept
 
         if name in ["profiles", "defaultProfile"]:
             continue
+
+        if "realTime" in value.keys():
+            if "const" in value.keys() and bool(value["const"]):
+                raise Exception(
+                    f"Cannot make const settings real-time!: {value['key']}"
+                )
+            if (
+                not "values" in value.keys()
+            ):  # if there are no different values it must be a bool
+                t = "bool"
+            elif "default" in value.keys() and "." in str(value["default"]):
+                t = "float"
+            else:
+                t = "int"
+
+            pack["realtime"].append(f"{value["key"]} = {t}")
 
         if not "key" in value.keys():
             old_name = name
@@ -222,13 +242,15 @@ def recurse_settings(pack, screen_name, settings, sliders, default_profile, dept
 
                 sliders.append(value["key"])
 
-            if "const" in value.keys() and value["const"] == True:
+            if ("const" in value.keys() and value["const"] == True) or (
+                "notConst" in value.keys() and value["notConst"] == True
+            ):
                 if "type" in value.keys():
                     t = value["type"]
                 else:
                     t = "float"
                 pack["settings"].append(
-                    f"{'  ' * depth}{'// ' if disabled else ''}{t} {value['key']} = {value['default']}; {values}"
+                    f"{'  ' * depth}{'// ' if disabled else ''}{'const' if 'const' in value.keys() else ''} {t} {value['key']} = {value['default']}; {values}"
                 )
             else:
                 pack["settings"].append(
@@ -262,6 +284,7 @@ def generate_settings(pack):
     sliders = []
     default_profile = settings["defaultProfile"]
     pack["profiles"] = {}
+    pack["realtime"] = []
     for p in settings["profiles"]:
         pack["profiles"][p] = {}
     recurse_settings(pack, None, settings, sliders, default_profile)
@@ -284,6 +307,9 @@ def generate_settings(pack):
 
     with open(f"{shaders_path}/{lang_path}", "w+", encoding="utf-8") as l:
         l.write("\n".join(pack["lang"]))
+
+    with open(f"{shaders_path}/realtime.properties", "w+") as r:
+        r.write("\n".join(pack["realtime"]))
 
 
 def recurse_tags(blocks, tags):

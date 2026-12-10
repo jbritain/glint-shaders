@@ -140,6 +140,9 @@ void main() {
   } else if (gl_FragCoord.y < 266 && gl_FragCoord.x < 256) {
     color = vec3(texelFetch(colortex4, ivec2(gl_FragCoord.x, 0), 0));
   }
+  else if (gl_FragCoord.y < 255 && gl_FragCoord.x < 522){
+    color = texelFetch(shadowcolor0, ivec2(gl_FragCoord.xy - ivec2(266, 0)), 0).rgb;
+  }
   #endif
 
   // 

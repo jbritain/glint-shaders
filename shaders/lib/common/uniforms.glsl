@@ -199,4 +199,6 @@ uniform sampler2D cloudCoverageTex;
 
 uniform sampler2D vanillacloudtex;
 
+uniform float worldTimeCounter;
+
 #endif // UNIFORMS_GLSL

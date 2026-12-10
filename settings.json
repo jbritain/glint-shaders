@@ -38,12 +38,14 @@
       "Min Shadow Radius": {
         "key": "PCSS_MIN_RADIUS",
         "default": "0.0",
-        "values": "{frange(0.0, 5.1, 0.1)}"
+        "values": "{frange(0.0, 5.1, 0.1)}",
+        "realTime": true
       },
       "Max Shadow Radius": {
         "key": "PCSS_MAX_RADIUS",
         "default": "2.0",
-        "values": "{frange(0.0, 5.1, 0.1)}"
+        "values": "{frange(0.0, 5.1, 0.1)}",
+        "realTime": true
       },
       "Blocker Search Samples": {
         "key": "PCSS_SEARCH_SAMPLES",
@@ -53,7 +55,8 @@
       "Blocker Search Radius": {
         "key": "PCSS_SEARCH_RADIUS",
         "default": "0.5",
-        "values": "{frange(0.1, 5.1, 0.1)}"
+        "values": "{frange(0.1, 5.1, 0.1)}",
+        "realTime": true
       },
       "Shadow Near Plane": {
         "key": "shadowNearPlane",
@@ -97,7 +100,8 @@
         "key": "AO_RADIUS",
         "default": "1.0",
         "values": "{frange(0.1, 5.1, 0.1)}",
-        "description": "Affects both SSAO and GTAO"
+        "description": "Affects both SSAO and GTAO",
+        "realTime": true
       },
       "GTAO Direction Sample Count": {
         "key": "GTAO_DIRECTION_SAMPLE_COUNT",
@@ -139,7 +143,8 @@
           "high": "0.2",
           "ultra": "0.5"
         },
-        "values": "{frange(0.0, 1.1, 0.1)}"
+        "values": "{frange(0.0, 1.1, 0.1)}",
+        "realTime": true
       },
       "Metal Reflection Override": {
         "key": "METAL_REFLECTION_OVERRIDE"
@@ -163,12 +168,14 @@
       "Global Illumination Radius": {
         "key": "RSM_RADIUS",
         "default": "2.0",
-        "values": "{frange(1.0, 5.5, 0.5)}"
+        "values": "{frange(1.0, 5.5, 0.5)}",
+        "realTime": true
       },
       "Global Illumination Intensity": {
         "key": "RSM_BRIGHTNESS",
         "default": "5.0",
-        "values": "{frange(1.0, 10.5, 0.5)}"
+        "values": "{frange(1.0, 10.5, 0.5)}",
+        "realTime": true
       },
       "Light Leak Fix": {
         "key": "RSM_LIGHT_LEAK_FIX",
@@ -199,22 +206,26 @@
       "Emissive Strength": {
         "key": "EMISSIVE_STRENGTH",
         "default": 1000.0,
-        "values": "{frange(0, 2100, 100)}"
+        "values": "{frange(0, 2100, 100)}",
+        "realTime": true
       },
       "Blocklight Color R": {
         "key": "BLOCKLIGHT_COLOR_R",
         "default": "255",
-        "values": "{frange(0, 256, 1)}"
+        "values": "{frange(0, 256, 1)}",
+        "realTime": true
       },
       "Blocklight Color G": {
         "key": "BLOCKLIGHT_COLOR_G",
         "default": "255",
-        "values": "{frange(0, 256, 1)}"
+        "values": "{frange(0, 256, 1)}",
+        "realTime": true
       },
       "Blocklight Color B": {
         "key": "BLOCKLIGHT_COLOR_B",
         "default": "255",
-        "values": "{frange(0, 256, 1)}"
+        "values": "{frange(0, 256, 1)}",
+        "realTime": true
       },
       "Blocklight Color": {
         "key": "blocklightColor",
@@ -225,29 +236,34 @@
       "Sub-Surface Scattering Strength": {
         "key": "SUBSURFACE_SCATTERING_STRENGTH",
         "default": "4.0",
-        "values": "{frange(0.0, 10.5, 0.5)}"
+        "values": "{frange(0.0, 10.5, 0.5)}",
+        "realTime": true
       },
       "Sub-Surface Scattering Saturation": {
         "key": "SUBSURFACE_SCATTERING_SATURATION",
         "default": "0.5",
-        "values": "{frange(0.0, 1.1, 0.1)}"
+        "values": "{frange(0.0, 1.1, 0.1)}",
+        "realTime": true
       },
       "Sub-Surface Scattering Density": {
         "key": "SUBSURFACE_SCATTERING_DENSITY",
         "default": "1.0",
-        "values": "{frange(0.1, 4.5, 0.5)}"
+        "values": "{frange(0.1, 4.5, 0.5)}",
+        "realTime": true
       }
     },
     "Ambient Lighting": {
       "Ambient Lighting Strength": {
         "key": "AMBIENT_LIGHT_STRENGTH",
         "default": "0.1",
-        "values": "{frange(0.0, 5.1, 0.1)}"
+        "values": "{frange(0.0, 5.1, 0.1)}",
+        "realTime": true
       },
       "Nether Ambient Lighting Boost": {
         "key": "NETHER_AMBIENT_LIGHT_BOOST",
         "default": "2.0",
-        "values": "{frange(5.0, 11.0, 1.0)}"
+        "values": "{frange(5.0, 11.0, 1.0)}",
+        "realTime": true
       }
     }
   },
@@ -264,7 +280,8 @@
       "Parallax Distance": {
         "key": "PARALLAX_DISTANCE",
         "default": "32.0",
-        "values": "[4.0 8.0 16.0 32.0 64.0 128.0 256.0 512.0 1024.0]"
+        "values": "[4.0 8.0 16.0 32.0 64.0 128.0 256.0 512.0 1024.0]",
+        "realTime": true
       },
       "Parallax Distance Curve": {
         "key": "PARALLAX_DISTANCE_CURVE",
@@ -279,7 +296,8 @@
       "Parallax Depth": {
         "key": "PARALLAX_HEIGHT",
         "default": "0.25",
-        "values": "[0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.0]"
+        "values": "[0.05 0.10 0.15 0.20 0.25 0.30 0.35 0.40 0.45 0.50 0.55 0.60 0.65 0.70 0.75 0.80 0.85 0.90 0.95 1.0]",
+        "realTime": true
       }
     },
     "Translucent Tint": {
@@ -292,7 +310,16 @@
       },
       "Flattened Refraction Normals": {
         "key": "REFRACTION_NORMAL_HACK",
-        "default": true
+        "default": true,
+        "description": "Flattens normals for refractive surfaces to reduce artifacts where the refracted position is off-screen. Dynamic mode will adjust the flattening based on the viewing angle to maintain accuracy when looking straight at a surface, as artifacts are less present here.",
+        "values": "[0 1 2]",
+        "default": "1",
+        "labels": [
+          "Off",
+          "Dynamic",
+          "Always"
+        ],
+        "realTime": true
       },
       "High Quality Refraction": {
         "key": "NEWTON_REFRACTION",
@@ -301,7 +328,7 @@
           "high": true,
           "ultra": true
         },
-        "description": "Uses scene data to find the correct refraction intersection point."
+        "description": "Uses scene data to find the correct refraction intersection point and make refraction more accurate."
       },
       "High Quality Refraction Steps": {
         "key": "NEWTON_REFRACTION_STEPS",
@@ -321,7 +348,8 @@
       "Atmospheric Fog Strength": {
         "key": "ATMOSPHERIC_FOG_STRENGTH",
         "default": 2.0,
-        "values": "{frange(1.0, 40.0, 1.0)}"
+        "values": "{frange(1.0, 40.0, 1.0)}",
+        "realTime": true
       }
     },
     "Volumetric Fog": {
@@ -337,58 +365,69 @@
         "Morning": {
           "key": "VOLUMETRIC_FOG_DENSITY_MORNING",
           "default": "0.005",
-          "values": "{frange(0.0, 0.051, 0.001)}"
+          "values": "{frange(0.0, 0.051, 0.001)}",
+          "realTime": true
         },
         "Day": {
           "key": "VOLUMETRIC_FOG_DENSITY_DAY",
           "default": "0.0",
-          "values": "{frange(0.0, 0.051, 0.001)}"
+          "values": "{frange(0.0, 0.051, 0.001)}",
+          "realTime": true
         },
         "Evening": {
           "key": "VOLUMETRIC_FOG_DENSITY_EVENING",
           "default": "0.001",
-          "values": "{frange(0.0, 0.051, 0.001)}"
+          "values": "{frange(0.0, 0.051, 0.001)}",
+          "realTime": true
         },
         "Night": {
           "key": "VOLUMETRIC_FOG_DENSITY_NIGHT",
           "default": "0.003",
-          "values": "{frange(0.0, 0.051, 0.001)}"
+          "values": "{frange(0.0, 0.051, 0.001)}",
+          "realTime": true
         },
         "Rain": {
           "key": "VOLUMETRIC_FOG_DENSITY_RAIN",
           "default": "0.02",
-          "values": "{frange(0.0, 0.051, 0.001)}"
+          "values": "{frange(0.0, 0.051, 0.001)}",
+          "realTime": true
         },
         "Thunder": {
           "key": "VOLUMETRIC_FOG_DENSITY_THUNDER",
           "default": "0.02",
-          "values": "{frange(0.0, 0.051, 0.001)}"
+          "values": "{frange(0.0, 0.051, 0.001)}",
+          "realTime": true
         }
       },
       "Volumetric Fog Multiple Scattering": {
         "key": "VOLUMETRIC_FOG_MULTIPLE_SCATTERING",
         "default": "1.0",
-        "values": "{frange(0.1, 2.0, 0.1)}"
+        "values": "{frange(0.1, 2.0, 0.1)}",
+        "realTime": true
       },
       "Volumetric Fog Bottom Plane": {
         "key": "VOLUMETRIC_FOG_BOTTOM_PLANE",
         "default": "-64",
-        "values": "{frange(-64, 384, 4)}"
+        "values": "{frange(-64, 384, 4)}",
+        "realTime": true
       },
       "Volumetric Fog Middle Plane": {
         "key": "VOLUMETRIC_FOG_MIDDLE_PLANE",
         "default": "64",
-        "values": "{frange(-64, 384, 4)}"
+        "values": "{frange(-64, 384, 4)}",
+        "realTime": true
       },
       "Volumetric Fog Top Plane": {
         "key": "VOLUMETRIC_FOG_TOP_PLANE",
         "default": "150",
-        "values": "{frange(-64, 384, 4)}"
+        "values": "{frange(-64, 384, 4)}",
+        "realTime": true
       },
       "Volumetric Fog Height Falloff": {
         "key": "VOLUMETRIC_FOG_HEIGHT_FALLOFF",
         "default": "0.01",
-        "values": "{frange(0.01, 0.1, 0.01)}"
+        "values": "{frange(0.01, 0.1, 0.01)}",
+        "realTime": true
       }
     },
     "Volumetric Clouds": {
@@ -405,17 +444,21 @@
       },
       "Volumetric Cloud Density": {
         "key": "VOLUMETRIC_CLOUDS_DENSITY",
-        "default": "0.05"
+        "default": "0.1",
+        "values": "{frange(0.01, 0.5, 0.01)}",
+        "realTime": true
       },
       "Volumetric Cloud Base Altitude": {
         "key": "VOLUMETRIC_CLOUDS_BASE_ALTITUDE",
         "default": "1000.0",
-        "values": "{frange(0, 5000, 50)}"
+        "values": "{frange(0, 5000, 50)}",
+        "realTime": true
       },
       "Volumetric Cloud Top Altitude": {
         "key": "VOLUMETRIC_CLOUDS_TOP_ALTITUDE",
         "default": "2000.0",
-        "values": "{frange(0, 5000, 50)}"
+        "values": "{frange(0, 5000, 50)}",
+        "realTime": true
       }
     },
     "Planar Clouds": {
@@ -424,23 +467,28 @@
       },
       "Planar Cloud Coverage": {
         "key": "PLANAR_CLOUDS_COVERAGE",
-        "default": "0.5"
+        "default": "0.5",
+        "realTime": true
       },
       "Planar Cloud Density": {
         "key": "PLANAR_CLOUDS_DENSITY",
-        "default": "0.01"
+        "default": "0.01",
+        "realTime": true
       },
       "Planar Cloud Height": {
         "key": "PLANAR_CLOUDS_HEIGHT",
-        "default": "100"
+        "default": "100",
+        "realTime": true
       },
       "Planar Cloud Altitude": {
         "key": "PLANAR_CLOUDS_ALTITUDE",
-        "default": "6000"
+        "default": "6000",
+        "realTime": true
       },
       "Planar Cloud Multiple Scattering": {
         "key": "PLANAR_CLOUDS_MULTIPLE_SCATTERING",
-        "default": "50.0"
+        "default": "50.0",
+        "realTime": true
       }
     }
   },
@@ -460,7 +508,8 @@
       },
       "Reflective Caustic Radius": {
         "key": "REFLECTIVE_CAUSTICS_RADIUS",
-        "default": "10.0"
+        "default": "10.0",
+        "realTime": true
       }
     },
     "Volumetric Water": {
@@ -484,67 +533,76 @@
     "Water Anisotropy": {
       "key": "WATER_ANISOTROPY",
       "default": 0.8,
-      "values": "{frange(-1.0, 1.1, 0.1)}"
+      "values": "{frange(-1.0, 1.1, 0.1)}",
+      "realTime": true
     },
     "Water Color": {
       "Water Absorption R": {
         "key": "WATER_ABSORPTION_R",
         "default": "100",
-        "values": "{frange(0, 256, 1)}"
+        "values": "{irange(0, 256, 1)}",
+        "realTime": true
       },
       "Water Absorption G": {
         "key": "WATER_ABSORPTION_G",
         "default": "40",
-        "values": "{frange(0, 256, 1)}"
+        "values": "{irange(0, 256, 1)}",
+        "realTime": true
       },
       "Water Absorption B": {
         "key": "WATER_ABSORPTION_B",
         "default": "24",
-        "values": "{frange(0, 256, 1)}"
+        "values": "{irange(0, 256, 1)}",
+        "realTime": true
       },
       "Water Absorption Multiplier": {
         "key": "WATER_ABSORPTION_MOD",
         "default": "0.5",
-        "values": "{frange(0, 2.1, 0.1)}"
+        "values": "{frange(0, 2.1, 0.1)}",
+        "realTime": true
       },
       "Water Absorption": {
         "key": "waterAbsorption",
         "default": "linearToAP1(WATER_ABSORPTION_MOD * vec3(WATER_ABSORPTION_R, WATER_ABSORPTION_G, WATER_ABSORPTION_B) / 255)",
-        "const": true,
+        "notConst": true,
         "type": "vec3",
         "hidden": true
       },
       "Water Scattering R": {
         "key": "WATER_SCATTERING_R",
         "default": "14",
-        "values": "{frange(0, 256, 1)}"
+        "values": "{irange(0, 256, 1)}",
+        "realTime": true
       },
       "Water Scattering G": {
         "key": "WATER_SCATTERING_G",
         "default": "25",
-        "values": "{frange(0, 256, 1)}"
+        "values": "{irange(0, 256, 1)}",
+        "realTime": true
       },
       "Water Scattering B": {
         "key": "WATER_SCATTERING_B",
         "default": "30",
-        "values": "{frange(0, 256, 1)}"
+        "values": "{irange(0, 256, 1)}",
+        "realTime": true
       },
       "Water Scattering Multiplier": {
         "key": "WATER_SCATTERING_MOD",
         "default": "0.02",
-        "values": "{frange(0, 0.5, 0.01)}"
+        "values": "{frange(0, 0.5, 0.01)}",
+        "realTime": true
       },
       "Water Scattering": {
         "key": "waterScattering",
         "default": "linearToAP1(WATER_SCATTERING_MOD * vec3(WATER_SCATTERING_R, WATER_SCATTERING_G, WATER_SCATTERING_B) / 255)",
-        "const": true,
+        "notConst": true,
         "type": "vec3",
         "hidden": true
       },
       "Water Extinction": {
         "key": "waterExtinction",
         "default": "waterAbsorption + waterScattering",
-        "const": true,
+        "notConst": true,
         "type": "vec3",
         "hidden": true
       }
@@ -586,18 +644,21 @@
           "key": "MIN_EV100",
           "default": "2",
           "values": "[-4 -2 0 2 4]",
-          "description": "The lowest EV100 value the exposure can reach."
+          "description": "The lowest EV100 value the exposure can reach.",
+          "realTime": true
         },
         "Auto Exposure Max EV100": {
           "key": "MAX_EV100",
           "default": "200",
-          "description": "The highest EV100 value the exposure can reach."
+          "description": "The highest EV100 value the exposure can reach.",
+          "realTime": true
         },
         "Auto Exposure Adaptation Speed": {
           "key": "EXPOSURE_ADAPTATION",
           "default": "1",
           "values": "{frange(1, 17, 1)}",
-          "description": "How quickly the auto exposure adapts to changes in scene brightness."
+          "description": "How quickly the auto exposure adapts to changes in scene brightness.",
+          "realTime": true
         },
         "Exclude Sun From Auto Exposure": {
           "key": "EXCLUDE_SUN_AUTO_EXPOSURE"
@@ -606,7 +667,8 @@
           "key": "EXPOSURE_COMPENSATION",
           "default": "0.0",
           "values": "{frange(-10.0, 11.0, 1)}",
-          "description": "This value is subtracted from the EV100 used to compute the auto exposure. A higher value results in a brighter image."
+          "description": "This value is subtracted from the EV100 used to compute the auto exposure. A higher value results in a brighter image.",
+          "realTime": true
         }
       },
       "Aperture": {
@@ -614,13 +676,15 @@
         "default": "16.0",
         "values": "[16.0 11.0 8.0 5.6 4.0 2.8 2.0 1.4]",
         "prefix": "𝑓/",
-        "description": "The size of the camera aperture. A larger aperture (i.e 𝑓/1.4) will allow more light in, which brightens the image. A larger aperture will also result in a shallower depth of field."
+        "description": "The size of the camera aperture. A larger aperture (i.e 𝑓/1.4) will allow more light in, which brightens the image. A larger aperture will also result in a shallower depth of field.",
+        "realTime": true
       },
       "ISO": {
         "key": "ISO",
         "default": "100",
         "values": "[20 50 100 200 400 800 1600 3200 6400]",
-        "description": "The sensor's sensitivity to light. A higher value will make the image brighter."
+        "description": "The sensor's sensitivity to light. A higher value will make the image brighter.",
+        "realTime": true
       },
       "Shutter Speed": {
         "key": "SHUTTER_TIME",
@@ -628,12 +692,14 @@
         "values": "[1000 250 125 60 30]",
         "prefix": "1/",
         "suffix": "s",
-        "description": "The amount of time the sensor is exposed to the light for. A higher value (i.e 1/30s) will result in a brighter image than a lower value (i.e 1/1000s)."
+        "description": "The amount of time the sensor is exposed to the light for. A higher value (i.e 1/30s) will result in a brighter image than a lower value (i.e 1/1000s).",
+        "realTime": true
       },
       "Sensor Size": {
         "key": "SENSOR_SIZE",
         "default": "35",
-        "suffix": "mm"
+        "suffix": "mm",
+        "realTime": true
       },
       "Depth Of Field": {
         "Depth Of Field": {
@@ -648,18 +714,26 @@
         "Max Radius": {
           "key": "DOF_MAX_RADIUS",
           "default": "20",
-          "values": "{frange(5, 205, 5)}"
+          "values": "{frange(5, 205, 5)}",
+          "realTime": true
         }
       },
       "Bloom": {
         "Bloom Strength": {
           "key": "BLOOM_STRENGTH",
           "default": "0.005",
-          "values": "{frange(0.0, 0.011, 0.001)}"
+          "values": "{frange(0.0, 0.011, 0.001)}",
+          "realTime": true
         },
         "Bloom Radius": {
           "key": "BLOOM_RADIUS",
           "default": "1.0"
+        },
+        "Underwater Bloom Strength Multiplier": {
+          "key": "UNDERWATER_BLOOM_MULTIPLIER",
+          "default": "10.0",
+          "values": "{frange(1.0, 10.0, 0.1)}",
+          "realTime": true
         }
       },
       "Lens Flares": {
@@ -672,22 +746,26 @@
         "Purkinje Shift Strength": {
           "key": "PURKINJE_STRENGTH",
           "default": "0.5",
-          "values": "{frange(0.0, 1.1, 0.1)}"
+          "values": "{frange(0.0, 1.1, 0.1)}",
+          "realTime": true
         },
         "Purkinje Shift Red": {
           "key": "PURKINJE_R",
           "default": 40,
-          "values": "{frange(0, 251, 1)}"
+          "values": "{frange(0, 251, 1)}",
+          "realTime": true
         },
         "Purkinje Shift Green": {
           "key": "PURKINJE_G",
           "default": 80,
-          "values": "{frange(0, 251, 1)}"
+          "values": "{frange(0, 251, 1)}",
+          "realTime": true
         },
         "Purkinje Shift Blue": {
           "key": "PURKINJE_B",
           "default": 255,
-          "values": "{frange(0, 251, 1)}"
+          "values": "{frange(0, 251, 1)}",
+          "realTime": true
         }
       },
       "Display Camera Info": {
@@ -702,22 +780,26 @@
     "Contrast": {
       "key": "CONTRAST",
       "values": "{frange(-1.0, 1.1, 0.1)}",
-      "default": "0.0"
+      "default": "0.0",
+      "realTime": true
     },
     "Hue": {
       "key": "HUE",
       "values": "{frange(-1.0, 1.1, 0.1)}",
-      "default": "0.0"
+      "default": "0.0",
+      "realTime": true
     },
     "Saturation": {
       "key": "SATURATION",
       "values": "{frange(-1.0, 1.1, 0.1)}",
-      "default": "0.0"
+      "default": "0.0",
+      "realTime": true
     },
     "LIGHTNESS": {
       "key": "LIGHTNESS",
       "values": "{frange(-1.0, 1.1, 0.1)}",
-      "default": "0.0"
+      "default": "0.0",
+      "realTime": true
     }
   },
   "Miscellaneous": {},

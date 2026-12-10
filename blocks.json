@@ -14,6 +14,15 @@
   "leaves": [
     "%minecraft:leaves"
   ],
+  "full_sway": [
+    "%minecraft:leaves"
+  ],
+  "lower_sway": [
+    "%minecraft:crops",
+    "%minecraft:flowers",
+    "minecraft:short_grass",
+    "minecraft:bush"
+  ],
   "iron": [
     "minecraft:iron_block",
     "minecraft:iron_door",

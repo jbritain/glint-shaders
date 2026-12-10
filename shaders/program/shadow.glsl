@@ -14,6 +14,7 @@
 #include "/lib/common.glsl"
 #include "/lib/util/rectilinearWarp.glsl"
 
+
 #ifdef vsh
 
 layout(r32ui) uniform uimage2D undistortedShadowMap;
@@ -32,6 +33,7 @@ out vec2 originalPos;
 flat out uint materialID;
 
 #include "/lib/misc/voxel.glsl"
+#include "/lib/misc/sway.glsl"
 
 void main() {
   gl_Position = ftransform();
@@ -50,6 +52,11 @@ void main() {
   vec3 worldNormal = mat3(shadowModelViewInverse) * normal;
 
   vec3 feetPlayerPos = transformView(shadowViewPos, shadowModelViewInverse);
+  feetPlayerPos += cameraPosition;
+  feetPlayerPos = getSway(feetPlayerPos, at_midBlock.xyz, materialID);
+  feetPlayerPos -= cameraPosition;
+  shadowViewPos = transformView(feetPlayerPos, shadowModelView);
+  gl_Position = shadowProjection * vec4(shadowViewPos, 1.0);
 
   normal = normalize(gl_NormalMatrix * gl_Normal);
   vec3 screenPos = gl_Position.xyz * 0.5 + 0.5;
@@ -148,8 +155,8 @@ void main() {
 
   if (materialIsWater(materialID)) {
     originalPosAndWaterMask.r = 1.0;
-    float blockerDistance =
-      texture(shadowtex1, gl_FragCoord.xy / shadowMapResolution).r -
+    float blockerDistance =texture(shadowtex1, originalPos + getWarp(originalPos)).r
+       -
       gl_FragCoord.z;
     blockerDistance *= shadowRange;
 

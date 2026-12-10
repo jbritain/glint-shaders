@@ -25,7 +25,7 @@
 #include "/lib/atmosphere/atmosphericFog.glsl"
 #include "/lib/atmosphere/sky.glsl"
 
-const float cloudExtinction = 0.2;
+const float cloudExtinction = 1.0;
 
 const vec2 windDir = vec2(0.0, 1.0);
 const float windSpeed = 10;
@@ -35,6 +35,9 @@ vec2 getWind() {
 }
 
 float getVolumetricCloudDensity(vec3 rayPos, bool highQuality) {
+  float aerialPerspectiveFade = 1.0 - clamp01(distance(cameraPosition.xz, rayPos.xz) / 100000);
+  rayPos.y = length(rayPos + vec3(0.0, groundRadiusMM * 1e6, 0.0)) - groundRadiusMM * 1e6;
+
   rayPos.xz += getWind();
 
   vec2 coverageCoord = fract(rayPos.xz / 200000 + 0.5);
@@ -96,10 +99,12 @@ float getVolumetricCloudDensity(vec3 rayPos, bool highQuality) {
     density = remap(density, 0.6 * highFrequencyNoise, 1.0, 0.0, 1.0);
   }
 
-  // density *= coverage;
+  density *= coverage;
+
+  // density = ;
 
   // density *= smoothstep(0.1, 0.2, density);
-  return density * VOLUMETRIC_CLOUDS_DENSITY;
+  return density * VOLUMETRIC_CLOUDS_DENSITY * aerialPerspectiveFade;
 }
 
 float getVolumetricCloudOpticalDepth(vec3 start, vec3 dir, float jitter) {
@@ -139,26 +144,37 @@ vec4 getVolumetricClouds(inout vec3 position, bool sky) {
   vec3 end;
 
   if (
-    !rayPlaneIntersection(
+    !raySphereIntersectionPlanet(
       cameraPosition,
       dir,
       VOLUMETRIC_CLOUDS_BASE_ALTITUDE,
-      start
+      start,
+      groundRadiusMM * 1e6
     )
   ) {
     start = cameraPosition;
   }
 
   if (
-    !rayPlaneIntersection(
+    !raySphereIntersectionPlanet(
       cameraPosition,
       dir,
       VOLUMETRIC_CLOUDS_TOP_ALTITUDE,
-      end
+      end,
+      groundRadiusMM * 1e6
     )
   ) {
     end = cameraPosition;
   }
+
+  // vec3 p;
+  // if(raySphereIntersectionPlanet(cameraPosition, dir, 0.0, p, groundRadiusMM * 1e6) && distance(cameraPosition, start) > distance(cameraPosition, p)){
+  //   start = p;
+  // }
+  // if(distance(cameraPosition, end) > distance(cameraPosition, p)){
+  //   end = p;
+  // }
+  
 
   if (start == end) {
     return vec4(0.0, 0.0, 0.0, 1.0);
@@ -201,25 +217,9 @@ vec4 getVolumetricClouds(inout vec3 position, bool sky) {
 
   float VoL = dot(dir, worldLightDir);
   float phase = hgDraine(11, VoL);
-  // float msPhase = isotropicPhase;
-
-  // #define CLOUD_SCATTERING_OCTAVES 4
-  // #define CLOUD_SCATTERING_ATTENUATION 0.99
-  // #define CLOUD_SCATTERING_CONTRIBUTION 0.99
-  // #define CLOUD_SCATTERING_ECCENTRICITY_ATTENUATION 0.5
-
-  // float scatteringPhases[CLOUD_SCATTERING_OCTAVES];
-  // float eccentricity = CLOUD_SCATTERING_ECCENTRICITY_ATTENUATION;
-  // for (int i = 0; i < CLOUD_SCATTERING_OCTAVES; i++) {
-  //   scatteringPhases[i] = henyeyGreenstein(eccentricity, VoL);
-  //   eccentricity *= eccentricity;
-  // }
 
   bool hasHitStart = false;
   position = mix(start, end, 0.5) - cameraPosition;
-
-  float scatteringPhase1 = henyeyGreenstein(0.5, VoL);
-  float scatteringPhase2 = isotropicPhase;
 
   float summedTransmittance = 0.0;
   float summedDepth = 0.0;
@@ -250,15 +250,13 @@ vec4 getVolumetricClouds(inout vec3 position, bool sky) {
     float transmittanceToSun = exp(-densityToSun * cloudExtinction);
     vec3 radiance = sunlightColor * transmittanceToSun * phase;
 
-    float fMS = 1.0 - exp(-400.0 * density * cloudExtinction);
-    radiance +=
-      fMS / (1.0 - fMS) * sunlightColor * exp(-densityToSun * 0.5) * scatteringPhase1 * 2;
 
-    fMS = 1.0 - exp(-200.0 * density * cloudExtinction);
-    radiance +=
-      fMS / (1.0 - fMS) * sunlightColor * exp(-densityToSun * 0.1) * scatteringPhase2 * 2;
+    // multiple scattering
+    float fMS = 1.0 - exp(-100 * density * cloudExtinction);
+    radiance += (fMS / (1.0 - fMS)) * sunlightColor * exp(-densityToSun * cloudExtinction * 0.5) * isotropicPhase;
 
-    // radiance += skylightColor;
+
+    // skylight scattering
     vec3 skyDir = unmapSphere(jitter.yz);
     float densityToSky = getVolumetricCloudOpticalDepth(
       rayPos,
@@ -267,12 +265,9 @@ vec4 getVolumetricClouds(inout vec3 position, bool sky) {
     );
     radiance += skylightColor * isotropicPhase * 10 * transmittance;
 
-    // radiance *= smoothstep(0.0, 0.3, abs(worldLightDir.y));
+    // bounce lighting from ground
+    radiance += exp(-density * cloudExtinction * max0(rayPos.y - VOLUMETRIC_CLOUDS_BASE_ALTITUDE) * 0.2) * sunlightColor * 0.05;
 
-    if (transmittance < 1.0) {
-      summedDepth += transmittance * stepLength * i;
-      summedTransmittance += transmittance;
-    }
 
     if (lightningBoltPosition.w > 0.0) {
       float distanceToLightning = distance(
@@ -288,14 +283,6 @@ vec4 getVolumetricClouds(inout vec3 position, bool sky) {
     scattering +=
       transmittance * (radiance * (1.0 - saturate(sampleTransmittance)));
     transmittance *= sampleTransmittance;
-  }
-
-  if(summedDepth > 0){
-  float meanDepthWeightedTransmittance = summedDepth / summedTransmittance;
-  float ap = 1.0 - exp(-meanDepthWeightedTransmittance * 6e-5);
-
-  scattering = mix(scattering, vec3(0.0), ap);
-  transmittance = mix(transmittance, 1.0, ap);
   }
 
   // vec4 fog = texture(aerialPerspectiveLUTTex, clamp01(fogPos));
