@@ -42,7 +42,7 @@ float getVolumetricCloudDensity(vec3 rayPos, bool highQuality) {
 
   vec2 coverageCoord = fract(rayPos.xz / 200000 + 0.5);
   vec2 coverageData = texture(cloudCoverageTex, coverageCoord).rg;
-  float coverage = linearstep(0.6 * (1.0 - wetness), 0.7, coverageData.r);
+  float coverage = linearstep(0.6 * (1.0 - wetness), 0.8, coverageData.r);
 
   float cloudHeight = coverageData.g;
   // cloudHeight = mix(cloudHeight, 1.0, wetness);
@@ -253,7 +253,7 @@ vec4 getVolumetricClouds(inout vec3 position, bool sky) {
 
     // multiple scattering
     float fMS = 1.0 - exp(-150 * density * cloudExtinction);
-    radiance += (fMS / (1.0 - fMS)) * sunlightColor * exp(-densityToSun * cloudExtinction * 0.5) * isotropicPhase;
+    radiance += (fMS / (1.0 - fMS)) * sunlightColor * exp(-densityToSun * cloudExtinction * 0.8) * isotropicPhase;
 
 
     // skylight scattering
