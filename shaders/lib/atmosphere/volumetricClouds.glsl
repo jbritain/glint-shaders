@@ -252,7 +252,7 @@ vec4 getVolumetricClouds(inout vec3 position, bool sky) {
 
 
     // multiple scattering
-    float fMS = 1.0 - exp(-100 * density * cloudExtinction);
+    float fMS = 1.0 - exp(-150 * density * cloudExtinction);
     radiance += (fMS / (1.0 - fMS)) * sunlightColor * exp(-densityToSun * cloudExtinction * 0.5) * isotropicPhase;
 
 

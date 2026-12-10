@@ -168,7 +168,7 @@ vec3 lottesTonemap(vec3 x) {
 uniform sampler3D tonyMcMapfaceTex;
 // https://github.com/h3r2tic/tony-mc-mapface/
 vec3 tonyMcMapface(vec3 stimulus) {
-  stimulus *= 4.0;
+  stimulus *= 20.0;
 
   // Apply a non-linear transform that the LUT is encoded with.
   vec3 encoded = stimulus / (stimulus + 1.0);
@@ -180,6 +180,6 @@ vec3 tonyMcMapface(vec3 stimulus) {
   return texture(tonyMcMapfaceTex, coord).rgb;
 }
 
-#define tonemap agxTonemap // [lottesTonemap agxTonemap jodieReinhardTonemap uncharted2FilmicTonemap hejlBurgessTonemap ACESTonemap tonyMcMapface]
+#define tonemap tonyMcMapface // [lottesTonemap agxTonemap jodieReinhardTonemap uncharted2FilmicTonemap hejlBurgessTonemap ACESTonemap tonyMcMapface]
 
 #endif // TONEMAP_GLSL
